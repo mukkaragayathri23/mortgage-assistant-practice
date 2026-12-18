@@ -34,7 +34,7 @@ function App() {
         date: new Date().toLocaleDateString(),
       };
 
-      const response = await fetch("${API_URL}/enquiries", {
+      const response = await fetch(`${API_URL}/enquiries`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -69,7 +69,7 @@ function App() {
   useEffect(() => {
     const fetchEnquiries = async () => {
       try {
-        const response = await fetch("${API_URL}/enquiries");
+        const response = await fetch(`${API_URL}/enquiries`);
         const data = await response.json();
 
         setEnquiries(data);
@@ -103,7 +103,7 @@ function App() {
     setAiLoading(true);
 
     try {
-      const response = await fetch("${API_URL}/ask-ai", {
+      const response = await fetch(`${API_URL}/ask-ai`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
