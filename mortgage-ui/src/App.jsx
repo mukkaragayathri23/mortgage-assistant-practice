@@ -22,7 +22,7 @@ function App() {
       [name]: value,
     });
   };
-
+  const API_URL = import.meta.env.VITE_API_URL;
   const submitEnquiry = async (e) => {
     e.preventDefault();
 
@@ -34,7 +34,7 @@ function App() {
         date: new Date().toLocaleDateString(),
       };
 
-      const response = await fetch("http://127.0.0.1:8000/enquiries", {
+      const response = await fetch("${API_URL}/enquiries", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -69,7 +69,7 @@ function App() {
   useEffect(() => {
     const fetchEnquiries = async () => {
       try {
-        const response = await fetch("http://127.0.0.1:8000/enquiries");
+        const response = await fetch("${API_URL}/enquiries");
         const data = await response.json();
 
         setEnquiries(data);
@@ -103,7 +103,7 @@ function App() {
     setAiLoading(true);
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/ask-ai", {
+      const response = await fetch("${API_URL}/ask-ai", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
