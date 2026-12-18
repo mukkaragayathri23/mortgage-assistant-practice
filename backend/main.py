@@ -13,7 +13,8 @@ app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "https://your-vercel-domain.vercel.app"
+        "http://localhost:5173",
+        "https://mortgageassistant.vercel.app"
     ],
     allow_credentials=True,
     allow_methods=["*"],
